@@ -1,0 +1,243 @@
+/* ============================================================
+   SABA — Servicios — Cards profesionales con hover individual
+   ============================================================ */
+
+.servicios {
+  background: var(--bg-secondary);
+  color: var(--text-dark);
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.servicios__header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 64px;
+  max-width: 640px;
+}
+
+.servicios__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text-dark);
+}
+
+.servicios__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-secondary);
+}
+
+.servicios__desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+
+.servicios__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--dark-10);
+  border: 1px solid var(--dark-10);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+
+.servicios__card {
+  position: relative;
+  background: var(--bg-primary);
+  padding: 40px 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: default;
+  transition:
+    background 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.servicios__card:hover {
+  background: var(--bg-card-hover);
+  box-shadow: 0 8px 48px rgba(23, 11, 60, 0.12);
+  z-index: 2;
+}
+
+/* Accent line — top border visible on hover */
+.servicios__card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.45s var(--ease-out);
+}
+
+.servicios__card:hover .servicios__card-accent {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--accent-gold));
+}
+
+/* Number */
+.servicios__card-num {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  transition: color 0.35s var(--ease-out);
+}
+
+.servicios__card:hover .servicios__card-num {
+  color: var(--color-secondary);
+}
+
+/* Icon */
+.servicios__card-icon {
+  color: var(--color-secondary);
+  transition:
+    color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+  margin: 4px 0 8px;
+}
+
+.servicios__card:hover .servicios__card-icon {
+  color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+/* Title */
+.servicios__card-title {
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  transition: color 0.35s var(--ease-out);
+}
+
+/* Tagline */
+.servicios__card-tag {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ── Items — hidden by default, revealed on hover ──────── */
+
+.servicios__card-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.servicios__card-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-medium);
+}
+
+.servicios__card-item-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+/* ── Footer CTA ─────────────────────────────────────────── */
+
+.servicios__card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  border-top: 1px solid;
+  margin-top: auto;
+  padding: 12px 0;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    gap 0.35s var(--ease-out);
+}
+
+.servicios__card-footer:hover {
+  gap: 12px;
+}
+
+/* ── Media: hover-capable devices ───────────────────────── */
+
+@media (hover: hover) {
+  .servicios__card-footer {
+    color: var(--color-secondary);
+    border-color: var(--dark-10);
+  }
+
+  .servicios__card-footer:hover {
+    color: var(--color-accent);
+  }
+}
+
+/* ── Media: touch devices — footer always visible ─ */
+
+@media (hover: none) {
+  .servicios__card-footer {
+    color: var(--color-secondary);
+    border-color: var(--dark-10);
+  }
+
+  .servicios__card-footer:active {
+    color: var(--color-accent);
+  }
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .servicios__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .servicios__header {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .servicios__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .servicios__card {
+    padding: 28px 24px;
+  }
+
+  .servicios__card:active {
+    background: var(--bg-card-hover);
+    box-shadow: 0 8px 48px rgba(23, 11, 60, 0.12);
+  }
+
+  .servicios__card:active .servicios__card-accent {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--accent-gold));
+  }
+}
